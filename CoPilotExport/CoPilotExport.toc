@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: CoPilotExport
+## Notes: Multi-character WoW Forever Co-Pilot exporter, gear loadout manager, AH scanner, live tooltip scoring, and in-game advice panel (/cp).
+## Author: CoPilot
+## Version: 2.0.0
+## SavedVariables: CoPilotExportDB
+
+CoPilotExport.lua
+CoPilotGear.lua
+CoPilotAdvice.lua
+CoPilotUI.lua

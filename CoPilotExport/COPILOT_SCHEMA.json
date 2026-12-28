@@ -1,0 +1,82 @@
+{
+  "$comment": "Optional Gemini API response_schema tailored for WoW Forever (TOC 16001) if CoPilotExport is ever wired to an automated local API daemon/in-game UI.",
+  "type": "OBJECT",
+  "properties": {
+    "client_version": {
+      "type": "STRING",
+      "description": "Echoed client version/flavor anchor (e.g., 'WoW Forever TOC 16001')."
+    },
+    "summary": {
+      "type": "STRING",
+      "description": "High-level 1-2 sentence verdict for display in the main chat/addon window."
+    },
+    "gear_advice": {
+      "type": "ARRAY",
+      "description": "Slot-by-slot evaluations comparing equipped items against bag/quest candidates using exported stats and tooltips.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "slot": { "type": "STRING" },
+          "item_name": { "type": "STRING" },
+          "replaces": { "type": "STRING" },
+          "action": {
+            "type": "STRING",
+            "enum": ["EQUIP", "KEEP_IN_BAGS", "VENDOR_OR_DE", "IGNORE"]
+          },
+          "stat_deltas": {
+            "type": "ARRAY",
+            "items": { "type": "STRING" },
+            "description": "Exact stat diffs from exported item stats/tooltips, e.g. ['+6 Intellect', '+4 Spirit', '+11 Healing']"
+          },
+          "reasoning": { "type": "STRING" }
+        },
+        "required": ["slot", "item_name", "action", "reasoning"]
+      }
+    },
+    "talent_advice": {
+      "type": "ARRAY",
+      "description": "Recommended talent point allocations grounded strictly in exported talents.allNodes tooltips.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "tree": { "type": "STRING" },
+          "talent_name": { "type": "STRING" },
+          "spell_id": { "type": "INTEGER" },
+          "points_to_add": { "type": "INTEGER" },
+          "target_rank": { "type": "STRING", "description": "e.g., '1/1' or '5/5'" },
+          "synergy_notes": { "type": "STRING" }
+        },
+        "required": ["tree", "talent_name", "points_to_add", "target_rank"]
+      }
+    },
+    "quest_advice": {
+      "type": "ARRAY",
+      "description": "Ordered routing or reward pick priorities for active quests.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "quest_name": { "type": "STRING" },
+          "priority": { "type": "STRING", "enum": ["HIGH", "MEDIUM", "LOW", "ABANDON"] },
+          "recommended_reward": { "type": "STRING" },
+          "action_note": { "type": "STRING" }
+        },
+        "required": ["quest_name", "priority", "action_note"]
+      }
+    },
+    "profession_advice": {
+      "type": "ARRAY",
+      "description": "Skillup breakpoints, trainer cap alerts, and craftable gear upgrades from exported professions and bag mats.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "profession": { "type": "STRING" },
+          "action_type": { "type": "STRING", "enum": ["CRAFT", "GATHER", "TRAIN", "SAVE_MATS"] },
+          "target": { "type": "STRING", "description": "Item name, recipe, or trainer breakpoint" },
+          "notes": { "type": "STRING" }
+        },
+        "required": ["profession", "action_type", "target"]
+      }
+    }
+  },
+  "required": ["client_version", "summary"]
+}

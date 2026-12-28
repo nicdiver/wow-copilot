@@ -1,0 +1,11 @@
+# Release archives (attached to GitHub Releases rather than tracked in git)
+*.zip
+
+# Personal WoW SavedVariables & backups (never commit personal character data)
+SavedVariables/
+*.bak-*
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
